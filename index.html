@@ -1,22 +1,26 @@
 <!DOCTYPE html><html lang="ca"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Entrenament FigaFactor — prototip</title>
+<title>Entrenament FigaFactor</title>
 <style>body{font-family:system-ui,sans-serif;margin:0;background:#0e2a1a;color:#eef}header{background:#14532d;padding:16px 20px}h1{margin:0;font-size:22px}.sub{opacity:.85;font-size:13px;margin-top:4px}
 .controls{display:flex;gap:14px;flex-wrap:wrap;padding:14px 20px;background:#123c24}.controls label{font-size:13px}select,input{background:#0e2a1a;color:#eef;border:1px solid #2f6b45;border-radius:6px;padding:4px 6px}
 table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:7px 8px;border-bottom:1px solid #1d4a30;text-align:left}th{background:#14532d;position:sticky;top:0}
 .bar{height:10px;background:#1d4a30;border-radius:5px;min-width:110px;position:relative}.fill{height:100%;background:#4ade80;border-radius:5px}.gain{position:absolute;top:0;height:100%;background:#facc15;border-radius:0 5px 5px 0}
 .puja{color:#4ade80;font-weight:700}.prop{color:#facc15}.lluny{color:#f87171}.num{width:58px}.min{width:52px}footer{padding:14px 20px;font-size:12px;opacity:.8}tr.jugada td{background:#14532d55}.estat{font-size:12px}</style></head><body>
-<header><h1>🏋️ Entrenament FigaFactor FC</h1><div class="sub">Prototip amb la fórmula de Schum · plantilla real (forma/resistència/TSI de dijous) · edats i nivells reals de partida (26-12-2026), editables</div></header>
+<header><h1>🏋️ Entrenament FigaFactor FC</h1><div class="sub">Setmana 25-12-2026 → 01-01-2027 · <b>Creativitat 89%</b> · resistència 11% · intensitat 100% · entrenador nivell 4 · assistents 8 · eficiència total 78% · actualització divendres 01:00 (dissabte no hi ha actualització) · darrer informe 25-12: Fuat Kılıçer Creativitat 10→11</div></header>
 <div class="controls">
 <label>Entrenament <select id="training"></select></label>
-<label>Entrenador <input id="coach" type="number" value="7" min="4" max="8" class="num"></label>
+<label>Entrenador <input id="coach" type="number" value="4" min="4" max="8" class="num"></label>
 <label>Assistents <input id="assist" type="number" value="8" min="0" max="10" class="num"></label>
 <label>Intensitat % <input id="inten" type="number" value="100" class="num"></label>
-<label>Resistència % <input id="stam" type="number" value="15" class="num"></label>
+<label>Resistència % <input id="stam" type="number" value="11" class="num"></label>
 </div>
-<table><thead><tr><th>Jugador</th><th>Pos</th><th>Edat</th><th>Nivell actual</th><th>Tipus</th><th>Minuts</th><th>Progrés cap al següent nivell</th><th>Quedarà</th><th>Increment</th><th>Minuts que falten per pujar</th><th>Setmanes</th><th>Ja ha jugat</th></tr></thead><tbody id="tb"></tbody></table>
-<footer>Increment net = min(1, K entrenament × f(nivell) × K edat × K temps × K comú / 100) − pèrdues per nivell i edat, com a l'Excel Entrenament_Schum. La barra verda és el subnivell actual; la groga, el que guanyarà aquesta setmana amb els minuts indicats.</footer>
+<div class="controls" style="font-size:13px">Dissabte 26-12: lliga FigaFactor 9–0 Sobradillo (minuts reals, crèdit màxim 90). Dimecres 30-12: amistós klatchian–FigaFactor, <b>posicions previstes i 90 minuts suposats, editables</b>. Tipus per a Creativitat: <b>Total</b> = MC (100%), <b>Parcial</b> = EXT (50%), <b>Osmosi</b> = resta de posicions (12,5%). Posicions partides EXT+MC / MC+EXT: suposats 45+45 minuts (factor 75%). Els subnivells són estimacions.</div>
+<div style="overflow-x:auto"><table><thead><tr><th>Jugador</th><th>Edat</th><th>Creativitat actual*</th><th>Dissabte: posició · minuts · tipus</th><th>Dimecres previst: posició · minuts · tipus</th><th>Minuts efectius setmana</th><th>Progrés cap al següent nivell</th><th>Quedarà</th><th>Increment</th><th>Minuts efectius que falten per pujar</th><th>Setmanes a aquest ritme</th></tr></thead><tbody id="tb"></tbody></table></div>
+<footer>* Subnivell estimat, editable. Minuts efectius = min(90, dissabte + dimecres previst, ponderats pel tipus). Increment net amb la fórmula de Schum (com a l'Excel Entrenament_Schum), restant pèrdues per nivell i edat. «Minuts que falten» són minuts efectius equivalents a entrenament total (MC), més enllà dels ja comptats aquesta setmana. Barra verda: subnivell actual; groga: guany d'aquesta setmana.</footer>
 <script>
 const PLAYERS=[{"nom": "Kaynan Albalonga", "pos": "GK", "edat": 20, "dies": 87, "forma": 6.0, "res": 7.2, "tsi": 16410, "skills": {"Porteria": 11.0, "Defensa": 2.0, "Creativitat": 3.17, "Lateral": 1.0, "Passades": 1.0, "Anotació": 2.0, "Pilota aturada": 3.0}}, {"nom": "Antonio Ioniţă", "pos": "RB", "edat": 34, "dies": 25, "forma": 6.0, "res": 5.29, "tsi": 1940, "skills": {"Porteria": 1.0, "Defensa": 11.0, "Creativitat": 6.0, "Lateral": 7.88, "Passades": 4.0, "Anotació": 5.0, "Pilota aturada": 2.0}}, {"nom": "Miguel Bernardo Machado Rocha", "pos": "CD", "edat": 33, "dies": 82, "forma": 6.0, "res": 5.38, "tsi": 11480, "skills": {"Porteria": 1.0, "Defensa": 13.0, "Creativitat": 7.0, "Lateral": 2.0, "Passades": 10.0, "Anotació": 4.0, "Pilota aturada": 5.0}}, {"nom": "Xilberto Abrodos", "pos": "LB", "edat": 31, "dies": 69, "forma": 6.0, "res": 6.18, "tsi": 1980, "skills": {"Porteria": 2.0, "Defensa": 9.0, "Creativitat": 5.12, "Lateral": 6.0, "Passades": 3.0, "Anotació": 3.0, "Pilota aturada": 3.0}}, {"nom": "Florin-Sorin Stanciu", "pos": "IM", "edat": 22, "dies": 90, "forma": 6.0, "res": 8.02, "tsi": 59510, "skills": {"Porteria": 1.0, "Defensa": 4.0, "Creativitat": 14.61, "Lateral": 3.0, "Passades": 5.0, "Anotació": 6.0, "Pilota aturada": 1.0}}, {"nom": "Ivan Todorov", "pos": "IM", "edat": 20, "dies": 25, "forma": 7.0, "res": 7.29, "tsi": 33530, "skills": {"Porteria": 1.0, "Defensa": 5.0, "Creativitat": 14.24, "Lateral": 4.0, "Passades": 4.0, "Anotació": 3.0, "Pilota aturada": 2.0}}, {"nom": "Jorge Grimau", "pos": "IM", "edat": 23, "dies": 75, "forma": 5.0, "res": 8.02, "tsi": 11520, "skills": {"Porteria": 1.0, "Defensa": 5.0, "Creativitat": 11.16, "Lateral": 6.0, "Passades": 5.0, "Anotació": 2.0, "Pilota aturada": 4.0}}, {"nom": "Josu Carul", "pos": "IM", "edat": 20, "dies": 86, "forma": 6.0, "res": 7.41, "tsi": 42520, "skills": {"Porteria": 1.0, "Defensa": 2.0, "Creativitat": 14.3, "Lateral": 3.0, "Passades": 5.0, "Anotació": 5.0, "Pilota aturada": 1.0}}, {"nom": "Bernard Marguerite", "pos": "FW", "edat": 33, "dies": 47, "forma": 5.0, "res": 5.95, "tsi": 13280, "skills": {"Porteria": 1.0, "Defensa": 3.0, "Creativitat": 5.08, "Lateral": 5.0, "Passades": 12.83, "Anotació": 12.0, "Pilota aturada": 10.0}}, {"nom": "Oliver Knievel", "pos": "FW", "edat": 31, "dies": 88, "forma": 6.0, "res": 6.18, "tsi": 14680, "skills": {"Porteria": 1.0, "Defensa": 4.0, "Creativitat": 7.1, "Lateral": 5.0, "Passades": 12.0, "Anotació": 8.0, "Pilota aturada": 2.0}}, {"nom": "Carlos Taberné", "pos": "IM", "edat": 21, "dies": 0, "forma": 7.0, "res": 7.41, "tsi": 15440, "skills": {"Porteria": 1.0, "Defensa": 5.0, "Creativitat": 11.71, "Lateral": 4.0, "Passades": 3.0, "Anotació": 4.0, "Pilota aturada": 1.0}}, {"nom": "Joes Hur", "pos": "IM", "edat": 21, "dies": 51, "forma": 7.0, "res": 8.02, "tsi": 58850, "skills": {"Porteria": 1.0, "Defensa": 4.0, "Creativitat": 14.79, "Lateral": 2.0, "Passades": 5.0, "Anotació": 4.0, "Pilota aturada": 4.0}}, {"nom": "Loukianos Kalogerakis", "pos": "IM", "edat": 17, "dies": 36, "forma": 5.0, "res": 5.45, "tsi": 1950, "skills": {"Porteria": 1.0, "Defensa": 4.0, "Creativitat": 8.67, "Lateral": 5.0, "Passades": 3.0, "Anotació": 4.0, "Pilota aturada": 3.0}}, {"nom": "Ivo Valles", "pos": "RB", "edat": 30, "dies": 61, "forma": 6.0, "res": 6.27, "tsi": 2060, "skills": {"Porteria": 1.0, "Defensa": 9.0, "Creativitat": 4.16, "Lateral": 6.0, "Passades": 4.0, "Anotació": 2.0, "Pilota aturada": 9.0}}, {"nom": "Beta Tshiamala", "pos": "RW", "edat": 20, "dies": 40, "forma": 5.0, "res": 7.34, "tsi": 11850, "skills": {"Porteria": 1.0, "Defensa": 4.0, "Creativitat": 11.4, "Lateral": 7.0, "Passades": 4.0, "Anotació": 2.0, "Pilota aturada": 3.0}}, {"nom": "Gabor Hengl", "pos": "CD", "edat": 31, "dies": 44, "forma": 5.0, "res": 6.2, "tsi": 2890, "skills": {"Porteria": 1.0, "Defensa": 8.0, "Creativitat": 8.04, "Lateral": 5.0, "Passades": 4.0, "Anotació": 3.0, "Pilota aturada": 3.0}}, {"nom": "Souheil Sahli", "pos": "FW", "edat": 32, "dies": 62, "forma": 5.0, "res": 6.1, "tsi": 690, "skills": {"Porteria": 1.0, "Defensa": 1.0, "Creativitat": 3.17, "Lateral": 2.0, "Passades": 4.88, "Anotació": 8.94, "Pilota aturada": 3.0}}, {"nom": "Ignacio Valderrama", "pos": "CD", "edat": 32, "dies": 70, "forma": 7.0, "res": 6.1, "tsi": 1300, "skills": {"Porteria": 2.0, "Defensa": 9.0, "Creativitat": 6.04, "Lateral": 3.0, "Passades": 3.0, "Anotació": 2.96, "Pilota aturada": 3.0}}, {"nom": "Javier Lanus García", "pos": "GK", "edat": 32, "dies": 72, "forma": 6.0, "res": 6.1, "tsi": 2730, "skills": {"Porteria": 7.0, "Defensa": 6.0, "Creativitat": 4.07, "Lateral": 2.0, "Passades": 2.0, "Anotació": 1.96, "Pilota aturada": 3.0}}, {"nom": "Márkó Keserű", "pos": "RW", "edat": 19, "dies": 16, "forma": 6.0, "res": 7.16, "tsi": 24850, "skills": {"Porteria": 2.0, "Defensa": 4.0, "Creativitat": 12.84, "Lateral": 5.0, "Passades": 3.0, "Anotació": 5.0, "Pilota aturada": 4.0}}, {"nom": "Samuel Chauta", "pos": "LB", "edat": 30, "dies": 49, "forma": 6.0, "res": 6.28, "tsi": 1580, "skills": {"Porteria": 1.0, "Defensa": 5.0, "Creativitat": 5.08, "Lateral": 9.0, "Passades": 3.0, "Anotació": 2.0, "Pilota aturada": 2.0}}, {"nom": "Pedro Castellón", "pos": "FW", "edat": 33, "dies": 19, "forma": 4.0, "res": 5.97, "tsi": 3210, "skills": {"Porteria": 1.0, "Defensa": 4.0, "Creativitat": 6.06, "Lateral": 4.0, "Passades": 10.92, "Anotació": 8.0, "Pilota aturada": 4.0}}, {"nom": "Guillermo Camazón", "pos": "LB", "edat": 31, "dies": 27, "forma": 4.0, "res": 6.23, "tsi": 350, "skills": {"Porteria": 1.0, "Defensa": 6.0, "Creativitat": 6.07, "Lateral": 2.0, "Passades": 2.0, "Anotació": 1.0, "Pilota aturada": 4.0}}, {"nom": "Fuat Kılıçer", "pos": "LW", "edat": 21, "dies": 47, "forma": 5.0, "res": 8.02, "tsi": 13170, "skills": {"Porteria": 1.0, "Defensa": 5.0, "Creativitat": 11.01, "Lateral": 7.0, "Passades": 5.0, "Anotació": 5.0, "Pilota aturada": 1.0}}, {"nom": "Manolo Barraquer", "pos": "RB", "edat": 22, "dies": 15, "forma": 6.0, "res": 7.41, "tsi": 1350, "skills": {"Porteria": 1.0, "Defensa": 7.0, "Creativitat": 5.17, "Lateral": 3.0, "Passades": 5.0, "Anotació": 3.0, "Pilota aturada": 6.0}}, {"nom": "Nicolaj Eskildsen", "pos": "", "edat": 17, "dies": 16, "forma": 6.0, "res": 4.0, "tsi": 1070, "skills": {"Porteria": 1.0, "Defensa": 5.0, "Creativitat": 7.74, "Lateral": 3.0, "Passades": 4.0, "Anotació": 3.0, "Pilota aturada": 2.0}}, {"nom": "Pietro Antonio Malantrucco", "pos": "GK", "edat": 17, "dies": 32, "forma": 6.0, "res": 5.05, "tsi": 830, "skills": {"Porteria": 1.0, "Defensa": 3.0, "Creativitat": 7.0, "Lateral": 3.0, "Passades": 4.0, "Anotació": 3.0, "Pilota aturada": 1.0}}, {"nom": "Gerardo García de Llanilla", "pos": "FW", "edat": 25, "dies": 93, "forma": 4.0, "res": 7.24, "tsi": 2440, "skills": {"Porteria": 1.0, "Defensa": 4.0, "Creativitat": 7.12, "Lateral": 7.0, "Passades": 6.0, "Anotació": 2.0, "Pilota aturada": 4.0}}, {"nom": "Alejandro Rubio Saenz", "pos": "RB", "edat": 26, "dies": 110, "forma": 6.0, "res": 7.11, "tsi": 2430, "skills": {"Porteria": 1.0, "Defensa": 6.0, "Creativitat": 8.11, "Lateral": 2.0, "Passades": 3.0, "Anotació": 1.0, "Pilota aturada": 4.0}}, {"nom": "Ahmet Ezgin", "pos": "LW", "edat": 50, "dies": 99, "forma": 4.0, "res": 1.7, "tsi": 0, "skills": {"Porteria": 0.0, "Defensa": 0.0, "Creativitat": 0.0, "Lateral": 0.0, "Passades": 0.0, "Anotació": 0.0, "Pilota aturada": 0.0}}, {"nom": "Jesús Lacalle Barahon", "pos": "—", "edat": 17, "dies": 1, "forma": 6.0, "res": 4.0, "tsi": 300, "skills": {"Porteria": 1.0, "Defensa": 3.0, "Creativitat": 4.0, "Lateral": 3.0, "Passades": 4.0, "Anotació": 6.0, "Pilota aturada": 2.0}}];
+const SAT={"Kaynan Albalonga":["P",93],"Antonio Ioniţă":["LAT",60],"Miguel Bernardo Machado Rocha":["LAT",93],"Xilberto Abrodos":["LAT",33],"Florin-Sorin Stanciu":["MC",93],"Jorge Grimau":["EXT",93],"Josu Carul":["MC",93],"Bernard Marguerite":["DV",93],"Oliver Knievel":["DV",93],"Carlos Taberné":["EXT",93],"Joes Hur":["MC",93],"Ivo Valles":["DC",23],"Ignacio Valderrama":["DC",70]};
+const WED={"Jorge Grimau":["MC",90],"Loukianos Kalogerakis":["EXT+MC",90],"Beta Tshiamala":["EXT+MC",90],"Gabor Hengl":["DC",90],"Souheil Sahli":["DV",90],"Javier Lanus García":["P",90],"Márkó Keserű":["MC",90],"Samuel Chauta":["LAT",90],"Pedro Castellón":["DV",90],"Guillermo Camazón":["LAT",90],"Fuat Kılıçer":["MC+EXT",90],"Manolo Barraquer":["LAT",90],"Nicolaj Eskildsen":["MC+EXT",90],"Alejandro Rubio Saenz":["LAT",90]};
+function tipusPos(pos){if(!pos)return["Sense entrenament",0];if(pos==="MC")return["Total",1];if(pos==="EXT")return["Parcial",.5];if(pos.includes("+"))return["Total+Parcial",.75];return["Osmosi",.125]}
 const TR={"Porteria":{k:5.1,par:0,osm:0,skill:"Porteria"},"Defensa":{k:2.88,par:0,osm:1/6,skill:"Defensa"},"Creativitat":{k:3.36,par:.5,osm:.125,skill:"Creativitat"},"Lateral":{k:4.8,par:.5,osm:.125,skill:"Lateral"},"Passades curtes":{k:3.6,par:0,osm:1/6,skill:"Passades"},"Anotació":{k:3.24,par:0,osm:1/6,skill:"Anotació"},"Pilota aturada":{k:14.7,par:0,osm:0,skill:"Pilota aturada",bonus:.25},"Xuts":{k:1.5,par:0,osm:0,skill:"Anotació"},"Passades a l'espai":{k:3.15,par:0,osm:1/6,skill:"Passades"},"Posicions defensives":{k:1.38,par:0,osm:1/6,skill:"Defensa"},"Atacs per les bandes":{k:3.12,par:0,osm:.1282,skill:"Lateral"}};
 const NO_LOSS={"Porteria":29,"Defensa":28,"Creativitat":27,"Lateral":27,"Passades":27,"Anotació":26,"Pilota aturada":30};
 const DROP_AGE=[0,.0003,.0014,.0037,.0074,.0127,.0197,.0285,.0393,.0522,.0673,.0846];
@@ -26,15 +30,17 @@ Object.keys(TR).forEach(t=>{const o=document.createElement('option');o.textConte
 const tb=document.getElementById('tb');
 PLAYERS.forEach((p,i)=>{
  const tr=document.createElement('tr');
- const tipus=p.pos==="IM"?"Complet":(p.pos==="—"?"Cap":"Osmosi");
- tr.innerHTML=`<td>${p.nom}${p.les?' <span title="lesionat">✚</span>':''}<br><small>forma ${p.forma} · res ${p.res} · TSI ${p.tsi.toLocaleString('ca')}</small></td><td>${p.pos}</td>
+ const sat=SAT[p.nom],wed=WED[p.nom];
+ const cell=(d,cls)=>d?`<b>${d[0]}</b> · <input class="min ${cls}" type="number" value="${d[1]}" min="0" max="120"> min<br><span class="estat">${tipusPos(d[0])[0]}</span>`:'—<br><span class="estat">Sense entrenament</span>';
+ tr.innerHTML=`<td>${p.nom}<br><small>forma ${p.forma} · res ${p.res} · TSI ${p.tsi.toLocaleString('ca')}</small></td>
  <td><input class="num edat" type="number" value="${p.edat}"></td>
  <td><input class="num nivell" type="number" step="0.01" value="${p.skills.Creativitat.toFixed(2)}"></td>
- <td><select class="tipus"><option>Complet</option><option>Parcial</option><option>Osmosi</option><option>Cap</option></select></td>
- <td><input class="min minuts" type="number" value="${tipus==="Cap"?0:90}" min="0" max="180"></td>
+ <td class="satcell" data-pos="${sat?sat[0]:''}">${cell(sat,'satmin')}</td>
+ <td class="wedcell" data-pos="${wed?wed[0]:''}">${cell(wed,'wedmin')}</td>
+ <td class="efectius"></td>
  <td><div class="bar"><div class="fill"></div><div class="gain"></div></div></td>
- <td class="queda"></td><td class="inc"></td><td class="falta"></td><td class="setm"></td><td><label><input type="checkbox" class="jugat"> <span class="estat"></span></label></td>`;
- tr.querySelector('.tipus').value=tipus;tb.appendChild(tr);
+ <td class="queda"></td><td class="inc"></td><td class="falta"></td><td class="setm"></td>`;
+ tb.appendChild(tr);
 });
 function fLevel(level){const l=Math.max(0,Math.floor(level)-1);return l<9?16.289*Math.exp(-0.1396*l):54.676/Math.max(1,l)-1.438}
 function dropLevel(level,age,active){if(!active)return 0;const l=Math.max(0,Math.floor(level)-1);let d=0;
@@ -46,30 +52,28 @@ function calc(){
  const t=TR[sel.value];
  const kComu=K_COACH[+document.getElementById('coach').value]*(1+0.035*+document.getElementById('assist').value)
    *(+document.getElementById('inten').value/100)*(1-+document.getElementById('stam').value/100);
- document.querySelectorAll('#tb tr').forEach(tr=>{
-  const age=+tr.querySelector('.edat').value,level=+tr.querySelector('.nivell').value,
-        tipus=tr.querySelector('.tipus').value,mins=+tr.querySelector('.minuts').value;
-  const factor=tipus==="Complet"?1:tipus==="Parcial"?t.par:tipus==="Osmosi"?t.osm:0;
-  const kTemps=m=>Math.min(90,m)/90*factor;
-  const brut=m=>Math.min(1,t.k*fLevel(level)*(54/(age+37))*kTemps(m)*kComu/100);
+ document.querySelectorAll('#tb tr').forEach((tr,i)=>{
+  const age=+tr.querySelector('.edat').value,level=+tr.querySelector('.nivell').value;
+  const effCell=(selCell,selMin)=>{const pos=tr.querySelector(selCell).dataset.pos;const inp=tr.querySelector(selMin);return pos&&inp?Math.min(90,+inp.value)*tipusPos(pos)[1]:0};
+  const efectius=Math.min(90,effCell('.satcell','.satmin')+effCell('.wedcell','.wedmin'));
+  tr.querySelector('.efectius').innerHTML='<b>'+efectius.toFixed(1).replace('.',',')+'</b> / 90';
+  const kTemps=efectius/90;
+  const brut=Math.min(1,t.k*fLevel(level)*(54/(age+37))*kTemps*kComu/100);
   const dropAge=DROP_AGE[Math.min(11,Math.max(0,age-NO_LOSS[t.skill]))];
-  const net=m=>Math.max(0,brut(m)-dropLevel(level,age,kTemps(m)>0))-dropAge;
-  const inc=net(mins),queda=level+inc,sub=level-Math.floor(level),faltaNivell=Math.floor(level)+1-level;
+  const inc=(efectius>0?Math.max(0,brut-dropLevel(level,age,true)):0)-dropAge;
+  const queda=level+inc,sub=level-Math.floor(level),faltaNivell=Math.floor(level)+1-level;
   tr.querySelector('.fill').style.width=(sub*100)+'%';
-  const g=tr.querySelector('.gain');g.style.left=(sub*100)+'%';g.style.width=Math.min(inc,1-sub)*100+'%';
-  const q=tr.querySelector('.queda');q.textContent=queda.toFixed(2);
+  const g=tr.querySelector('.gain');g.style.left=(sub*100)+'%';g.style.width=Math.max(0,Math.min(inc,1-sub))*100+'%';
+  const q=tr.querySelector('.queda');q.textContent=queda.toFixed(2).replace('.',',');
   q.className='queda '+(queda>=Math.floor(level)+1?'puja':inc>faltaNivell*0.7?'prop':'');
-  tr.querySelector('.inc').textContent=(inc>=0?'+':'')+inc.toFixed(3);
+  tr.querySelector('.inc').textContent=(inc>=0?'+':'')+inc.toFixed(3).replace('.',',');
   const falta=tr.querySelector('.falta');
   if(queda>=Math.floor(level)+1){falta.innerHTML='<span class="puja">PUJA! 🎉</span>'}
-  else if(factor===0){falta.innerHTML='<span class="lluny">sense entrenament</span>'}
-  else{ // minuts exactes necessaris per pujar, invertint la fórmula
-    const brutNec=faltaNivell+dropLevel(level,age,true)+dropAge;
-    const kTempsNec=brutNec*100/(t.k*fLevel(level)*(54/(age+37))*kComu);
-    const minutsNec=90*kTempsNec/factor;
-    const queden=minutsNec-mins;
-    falta.innerHTML=queden<=0?'<span class="puja">PUJA! 🎉</span>'
-      :`<span class="${minutsNec<=90?'prop':'lluny'}">+${queden.toFixed(1).replace('.',',')} min</span><br><small>(${minutsNec.toFixed(1).replace('.',',')} en total)</small>`}
+  else{const brutNec=faltaNivell+dropLevel(level,age,true)+dropAge;
+    const effNec=90*(brutNec*100/(t.k*fLevel(level)*(54/(age+37))*kComu));
+    const queden=Math.max(0,effNec-efectius);
+    falta.innerHTML=efectius===0?`<span class="lluny">sense entrenament</span><br><small>(${effNec.toFixed(0)} min ef. en total)</small>`
+      :`<span class="${queden<=90?'prop':'lluny'}">+${queden.toFixed(1).replace('.',',')} min ef.</span><br><small>(${effNec.toFixed(1).replace('.',',')} en total)</small>`}
   tr.querySelector('.setm').textContent=inc>0?Math.ceil(faltaNivell/inc):'—';
  });
 }
@@ -79,17 +83,5 @@ function ordena(){const rows=[...document.querySelectorAll('#tb tr')];
  rows.sort((a,b)=>+b.querySelector('.nivell').value-+a.querySelector('.nivell').value);
  rows.forEach(r=>tb.appendChild(r))}
 const _calc=calc;calc=function(){_calc();ordena()};
-function marcaJugats(){
- const ara=new Date(),dia=ara.getDay(),hora=ara.getHours()+ara.getMinutes()/60;
- // dissabte (6) des de les 14:00 lliga; dimecres (3) des de les 18:00 copa/amistós
- const finestra=(dia===6&&hora>=14)||(dia===3&&hora>=18)||dia===0||dia===4;
- document.querySelectorAll('#tb tr').forEach(tr=>{
-  const cb=tr.querySelector('.jugat'),mins=+tr.querySelector('.minuts').value;
-  if(finestra&&mins>0&&!cb.dataset.tocat)cb.checked=true;
-  tr.classList.toggle('jugada',cb.checked);
-  tr.querySelector('.estat').textContent=cb.checked?'✅ jugat':'⏳ pendent';
- });
-}
-document.querySelectorAll('.jugat').forEach(cb=>cb.addEventListener('change',()=>{cb.dataset.tocat=1;marcaJugats()}));
-document.addEventListener('input',()=>{calc();marcaJugats()});calc();marcaJugats();
+document.addEventListener('input',calc);calc();
 </script></body></html>
