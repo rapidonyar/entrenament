@@ -3,7 +3,7 @@
 <title>Entrenament FigaFactor FC by Schum ©</title>
 <style>body{font-family:system-ui,sans-serif;margin:0;background:#0e2a1a;color:#eef}header{background:#14532d;padding:16px 20px}h1{margin:0;font-size:22px}.sub{opacity:.85;font-size:13px;margin-top:4px}
 .controls{display:flex;gap:14px;flex-wrap:wrap;padding:14px 20px;background:#123c24}.controls label{font-size:13px}select,input{background:#0e2a1a;color:#eef;border:1px solid #2f6b45;border-radius:6px;padding:4px 6px}
-table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:7px 8px;border-bottom:1px solid #1d4a30;text-align:left}th{background:#14532d;position:sticky;top:0}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:7px 8px;border-bottom:1px solid #1d4a30;text-align:left}th{background:#14532d;position:sticky;top:0;cursor:pointer;user-select:none}th:hover{background:#1a6b3a}.fletxa{font-size:11px}
 .bar{height:10px;background:#1d4a30;border-radius:5px;min-width:110px;position:relative}.fill{height:100%;background:#4ade80;border-radius:5px}.gain{position:absolute;top:0;height:100%;background:#facc15;border-radius:0 5px 5px 0}
 .puja{color:#4ade80;font-weight:700}.prop{color:#facc15}.lluny{color:#f87171}.num{width:58px}.min{width:52px}footer{padding:14px 20px;font-size:12px;opacity:.8}tr.jugada td{background:#14532d55}.estat{font-size:12px}.nom{font-weight:700}.nom-total{color:#86efac}.nom-parcial{color:#fde047}.nom-residual{color:#7dd3fc}.nom-nojuga{color:#f87171}.llegenda span{margin-right:14px;white-space:nowrap}.legend{display:flex;gap:14px;flex-wrap:wrap;align-items:center;font-size:13px;font-weight:700}.ball{display:inline-block;width:16px;height:16px;border-radius:50%;margin-right:6px;vertical-align:-3px;box-shadow:inset -3px -3px 5px rgba(0,0,0,.35),inset 3px 3px 5px rgba(255,255,255,.35)}header{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
 </style></head><body>
@@ -108,9 +108,26 @@ function calc(){
 }
 sel.addEventListener('change',()=>{const sk=TR[sel.value].skill;
  document.querySelectorAll('#tb tr').forEach(tr=>{const p=PLAYERS[+tr.dataset.idx];tr.querySelector('.nivell').value=(sk==="Resistència"?p.res:p.skills[sk]).toFixed(2)});calc()});
+let ordCol=2,ordDir=-1;
+function valorCol(tr,c){const num=t=>{const m=String(t).replace(',','.').match(/-?\d+(\.\d+)?/);return m?+m[0]:-1e9};
+ switch(c){case 0:return tr.dataset.nom;case 1:return parseEdat(tr.querySelector('.edat').value);
+ case 2:return +tr.querySelector('.nivell').value;
+ case 3:return +(tr.querySelector('.satmin')?.value??-1);case 4:return +(tr.querySelector('.wedmin')?.value??-1);
+ case 5:return num(tr.querySelector('.efectius').textContent);
+ case 6:return parseFloat(tr.querySelector('.fill').style.width)||0;
+ case 7:return num(tr.querySelector('.queda').textContent);
+ case 8:return num(tr.querySelector('.inc').textContent);
+ case 9:return tr.querySelector('.falta').textContent.includes('PUJA')?-1:num(tr.querySelector('.falta').textContent);
+ case 10:return tr.querySelector('.setm').textContent==='—'?1e9:+tr.querySelector('.setm').textContent}}
 function ordena(){const rows=[...document.querySelectorAll('#tb tr')];
- rows.sort((a,b)=>(+b.querySelector('.nivell').value-+a.querySelector('.nivell').value)||a.dataset.nom.localeCompare(b.dataset.nom,'ca'));
- rows.forEach(r=>tb.appendChild(r))}
+ rows.sort((a,b)=>{const va=valorCol(a,ordCol),vb=valorCol(b,ordCol);
+  const d=typeof va==='string'?va.localeCompare(vb,'ca'):va-vb;
+  return ordDir*d||a.dataset.nom.localeCompare(b.dataset.nom,'ca')});
+ rows.forEach(r=>tb.appendChild(r));
+ document.querySelectorAll('th').forEach((th,i)=>{th.querySelector('.fletxa')?.remove();
+  if(i===ordCol){const sp=document.createElement('span');sp.className='fletxa';sp.textContent=ordDir<0?' ▼':' ▲';th.appendChild(sp)}})}
+document.querySelectorAll('th').forEach((th,i)=>th.addEventListener('click',()=>{
+ if(ordCol===i)ordDir*=-1;else{ordCol=i;ordDir=i===0?1:-1}ordena()}));
 const _calc=calc;calc=function(){_calc();ordena()};
 document.addEventListener('input',calc);calc();
 </script></body></html>
