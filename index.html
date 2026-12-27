@@ -29,6 +29,9 @@ const DROP_AGE=[0,.0003,.0014,.0037,.0074,.0127,.0197,.0285,.0393,.0522,.0673,.0
 const K_COACH={4:.7343,5:.8324,6:.92,7:1,8:1.0375};
 const sel=document.getElementById('training');
 Object.keys(TR).forEach(t=>{const o=document.createElement('option');o.textContent=t;sel.appendChild(o)});sel.value="Creativitat";
+const DATA_EDAT=new Date(2026,11,26); // edats base (anys/dies) d'aquest dia
+const _avui=new Date();const _dies=Math.max(0,Math.round((new Date(_avui.getFullYear(),_avui.getMonth(),_avui.getDate())-DATA_EDAT)/864e5));
+PLAYERS.forEach(p=>{const t=p.edat*112+p.dies+_dies;p.edat=Math.floor(t/112);p.dies=t%112});
 const tb=document.getElementById('tb');
 PLAYERS.forEach((p,i)=>{
  const tr=document.createElement('tr');tr.dataset.idx=i;tr.dataset.creativitat=p.skills.Creativitat;tr.dataset.nom=p.nom;
