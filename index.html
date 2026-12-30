@@ -83,8 +83,8 @@ function calc(){
   const efectius=esRes?minJugats:Math.min(90,effCell('.satcell','.satmin')+effCell('.wedcell','.wedmin'));
   const jugades=[['.satcell','.satmin'],['.wedcell','.wedmin']].map(([c,m])=>{const pos=tr.querySelector(c).dataset.pos;const inp=tr.querySelector(m);return pos&&inp&&+inp.value>0&&!pos.startsWith('PR ')?pos:null}).filter(Boolean);
   const nomEl=tr.querySelector('.nom');
-  const bestFactor=jugades.length?Math.max(...jugades.map(pos=>tipusPos(pos,sel.value)[1])):0;nomEl.className='nom '+(esRes?(minJugats>=90?'nom-total':minJugats>0?'nom-parcial':'nom-residual'):(bestFactor>=1?'nom-total':bestFactor>=.5?'nom-parcial':jugades.length?'nom-residual':'nom-nojuga'));
-  tr.querySelector('.efectius').innerHTML='<b>'+efectius.toFixed(1).replace('.',',')+'</b> / 90'+(esRes?' <small>('+Math.round((minJugats>0?75+25*minJugats/90:50))+'% efecte)</small>':'');
+  const bestFactor=jugades.length?Math.max(...jugades.map(pos=>tipusPos(pos,sel.value)[1])):0;const classeColor=esRes?(minJugats>=90?'nom-total':minJugats>0?'nom-parcial':'nom-residual'):(bestFactor>=1?'nom-total':bestFactor>=.5?'nom-parcial':jugades.length?'nom-residual':'nom-nojuga');nomEl.className='nom '+classeColor;
+  const efectiusEl=tr.querySelector('.efectius');efectiusEl.className='efectius '+classeColor;efectiusEl.innerHTML='<b>'+efectius.toFixed(1).replace('.',',')+'</b> / 90'+(esRes?' <small>('+Math.round((minJugats>0?75+25*minJugats/90:50))+'% efecte)</small>':'');
   const kTemps=efectius/90;
   const brut=esRes?0:Math.min(1,t.k*fLevel(level)*(54/(age+37))*kTemps*kComu/100);
   const dropAge=esRes?0:DROP_AGE[Math.min(11,Math.max(0,Math.floor(age)-NO_LOSS[t.skill]))];
